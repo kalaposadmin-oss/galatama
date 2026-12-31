@@ -71,7 +71,7 @@ export async function makeScene(){
   w=innerWidth;h=innerHeight;portrait=h>w;s=Math.min(w/1500,h/835);r=Math.min(2,devicePixelRatio||1,Math.sqrt(2200000/(w*h)));
   fx.width=Math.round(w*r);fx.height=Math.round(h*r);c.setTransform(r,0,0,r,0,0);
   if(renderer){renderer.setSize(fx.width,fx.height,false);water.size.value.set(fx.width,fx.height);water.aspect.value=w/h}
-  const ar=w/h;camera.aspect=ar;camera.position.set(0,84,175);camera.lookAt(0,49,0);
+  const ar=w/h;camera.aspect=ar;camera.position.copy(animate.view.eye);camera.lookAt(animate.view.target);
   camera.fov=2*Math.atan(.333*Math.max(1,1.53/ar))*180/PI;camera.updateProjectionMatrix();
   const shift=-.259+((63/178)/(2*Math.tan(camera.fov*PI/360)*ar));
   camera.projectionMatrix.elements[8]=-2*(shift-.071);camera.projectionMatrix.elements[9]=portrait?.055:0;

@@ -1,8 +1,8 @@
 # GALATAMA — Rencana rilis dan uji pemain
 
-**Pendamping GDD edisi 0.1 • 31 Desember 2026 • Status perencanaan**
+**Pendamping GDD edisi 0.1 • 31 Desember 2026 • Demo v0.0.1 terbit; checklist pemain belum dijalankan**
 
-Belum ada build atau hasil uji. Semua kotak masih kosong. Gunakan salinan dokumen ini untuk setiap kandidat rilis. Nomor pekerjaan dapat dipakai sebagai judul tiket pengembangan.
+Demo browser v0.0.1 terbit di https://kalaposadmin-oss.github.io/galatama/ dengan source di repo publik `kalaposadmin-oss/galatama`. Kotak di bawah tetap kosong karena uji internal terstruktur dan uji pemain belum dicatat. Gunakan salinan dokumen ini untuk setiap kandidat rilis. Nomor pekerjaan dapat dipakai sebagai judul tiket pengembangan.
 
 ## R1 / Prototipe pertama yang dapat dicoba
 
@@ -12,8 +12,8 @@ Belum ada build atau hasil uji. Semua kotak masih kosong. Gunakan salinan dokume
 
 | ID | Pekerjaan | Selesai apabila |
 | --- | --- | --- |
-| P01 | Buat proyek GALATAMA mandiri, satu adegan kolam, kamera bahu, pemancing, joran, senar dan air. | Satu tautan uji terbuka di HP mendatar dan laptop. Ujung joran serta titik umpan tampak jelas. |
-| P02 | Satu tombol aksi untuk tahan, lepas dan ketuk. Tambahkan kontrol arah serta jeda. | HP dan keyboard bisa melempar. Tekanan lama tidak dianggap sebagai sentakan. |
+| P01 | Buat proyek GALATAMA mandiri, satu adegan kolam, kamera orang pertama dari mata pemancing, joran, tangan, senar dan air. | Satu tautan uji terbuka di HP mendatar dan laptop. Ujung joran serta titik umpan tampak jelas dari posisi pemancing. |
+| P02 | Satu tombol aksi untuk tahan, lepas dan ketuk. Tambahkan kontrol arah sentuh, A/D, panah dan jeda. | Pemain bisa mengarahkan dengan dua ibu jari di HP dan dengan keyboard. Tekanan lama tidak dianggap sebagai sentakan. |
 | P03 | Buat fase menunggu, riak, tipuan, sambaran sah, gagal dan coba lagi. | Pemain bisa membedakan cicipan dan sambaran dengan suara dimatikan. |
 | P04 | Buat tarikan nila, arah, tegangan, kemajuan, indikator dan serok otomatis. | Menggulung terus bisa gagal di percobaan bebas. Menjaga tegangan bisa menghasilkan tangkapan. |
 | P05 | Satukan animasi, bunyi, Pak Darto, hasil dan ulangi. Sediakan percobaan bebas di lapak yang sama. | Latihan terbantu sampai berhasil. Percobaan bebas memakai aturan nila tanpa pengaman tutorial. |
@@ -22,6 +22,8 @@ Belum ada build atau hasil uji. Semua kotak masih kosong. Gunakan salinan dokume
 
 - [ ] Dari layar awal, satu ketukan membawa pemain ke lapak.
 - [ ] Seluruh siklus bisa dimainkan dengan dua ibu jari atau keyboard.
+- [ ] Tahan kiri/kanan di HP menggeser bidikan; melepas tombol langsung menghentikan geraknya. Pembatalan sentuhan tidak menjeda game.
+- [ ] Kamera orang pertama menampilkan joran, tangan, senar dan sasaran tanpa menutupi riak atau tanda sambaran.
 - [ ] Skenario dini, terlambat, terlalu tegang, terlalu kendur dan berhasil dapat diperlihatkan di percobaan bebas.
 - [ ] Setelah gagal, penyebabnya jelas dan lemparan berikutnya bisa dimulai tanpa memuat ulang halaman.
 - [ ] Tiga orang di luar pembuat diberi kesempatan mencoba. Sedikitnya dua dapat mendaratkan nila dalam percobaan bebas tanpa arahan lisan setelah latihan.

@@ -144,6 +144,9 @@ function glove(g,k){
 }
 export function angler(parent){
  const g=group(parent,-63,-1,3);g.rotation.y=-.834;
+ g.updateMatrixWorld(true);
+ const eye=vec(0,80,-48).applyMatrix4(g.matrixWorld);
+ const target=vec(0,26,-350).applyMatrix4(g.matrixWorld);
  const {head,torso}=body(g),left=arm(g,-1),right=arm(g,1);
  const rod=group(g),reel=group(rod,0,-7.4,7);
  bar(rod,carbon,[0,0,27],[0,0,-13],1.55,1.11,24);
@@ -166,7 +169,7 @@ export function angler(parent){
  }
  const guides=new T.Line(new T.BufferGeometry().setFromPoints(rings.map(()=>vec())),new T.LineBasicMaterial({color:'#fff7d9',transparent:true,opacity:.86}));rod.add(guides);
  const end=group(rod),local=vec(),dir=vec(),hp=vec(),lp=vec();
- return function animate({clock,aim,cast,lift,bend,wobble,spin,reach,drift}){
+ const animate=function({clock,aim,cast,lift,bend,wobble,spin,reach,drift}){
    const idle=Math.sin(clock*1.8),lean=lift*2+idle*.27;
    torso.rotation.x=lift*.061+cast*.05-reach*.054-idle*.006;
    head.rotation.y=.09-.24*drift+idle*.017;head.rotation.x=-.112+Math.sin(clock*1.2)*.014+lift*.04;
@@ -186,7 +189,9 @@ export function angler(parent){
    guides.frustumCulled=false;guides.geometry.attributes.position.needsUpdate=true;end.position.copy(local);g.updateMatrixWorld(true);
    lp.set(-3.1,.2,4.1);g.worldToLocal(lh.localToWorld(lp));hp.set(2.32,-.29,2);g.worldToLocal(rh.localToWorld(hp));left(lp,lean);right(hp,lean);
    return end.getWorldPosition(vec())
- }
+ };
+ animate.view={eye,target};
+ return animate
 }
 export function jetty(scene){
  const oak=painted(256,768,(c,w,h)=>{

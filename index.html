@@ -16,7 +16,7 @@
 <symbol id="again" viewBox="0 0 32 32"><path d="M5 14a11 11 0 1 1 2 9M4 6v9h9" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/></symbol>
 </defs></svg>
 <main id="game">
-<div id="lake"></div><canvas id="world" aria-label="Kolam Tirta Desa dilihat dari belakang pemancing"></canvas><canvas id="fx" aria-hidden="true"></canvas><div id="shade"></div>
+<div id="lake"></div><canvas id="world" aria-label="Pandangan pemancing dari lapak Tirta Desa"></canvas><canvas id="fx" aria-hidden="true"></canvas><div id="shade"></div>
 <header><div class="brand glass"><svg><use href="#hook"/></svg><div><b>GALATAMA</b><div class="where">Tirta Desa <i></i> Lapak 07</div></div></div>
 <div class="tools"><div class="record glass"><svg><use href="#cup"/></svg><div>Rekor pribadi<b id="record">0,00 kg</b></div></div>
 <button class="icon glass" id="sound" aria-label="Matikan suara" title="Suara"><svg><use href="#volume"/></svg></button>
@@ -26,8 +26,8 @@
 <div id="meter" class="glass" hidden><div class="labels"><strong id="metertitle"></strong><span id="meternote"></span></div>
 <div id="channel"><div id="fill"></div><div id="needle"></div></div><div id="progressline"><span></span></div></div>
 <div id="actions">
-<div class="directions"><button id="left" class="turn glass" aria-label="Arahkan ke kiri" title="Kiri (A)"><svg><use href="#dir"/></svg></button>
-<button id="right" class="turn glass" aria-label="Arahkan ke kanan" title="Kanan (D)"><svg><use href="#dir"/></svg></button></div>
+<div class="directions" aria-label="Kontrol arah"><button id="left" class="turn glass" aria-label="Tahan untuk mengarahkan ke kiri" title="Tahan untuk membidik ke kiri (A)" aria-pressed="false"><svg><use href="#dir"/></svg></button>
+<button id="right" class="turn glass" aria-label="Tahan untuk mengarahkan ke kanan" title="Tahan untuk membidik ke kanan (D)" aria-pressed="false"><svg><use href="#dir"/></svg></button></div>
 <div id="coach" class="glass" aria-live="polite">
 <svg class="mentor" viewBox="0 0 104 104" aria-hidden="true">
 <defs><clipPath id="portrait"><circle cx="52" cy="52" r="49"/></clipPath><linearGradient id="sun" x2="0.4" y2="1"><stop stop-color="#ffdf6b"/><stop offset="1" stop-color="#e98718"/></linearGradient></defs>
@@ -53,7 +53,7 @@
 <button id="replay" class="cta"><svg><use href="#again"/></svg><span>Lempar lagi</span></button><button id="help" class="textbtn" hidden>Latihan bersama Pak Darto</button></section>
 <section id="menu" role="dialog" aria-modal="true" aria-labelledby="menutitle" hidden><div class="dialog">
 <div class="labels"><h1 id="menutitle">Jeda</h1><button id="fullscreen" class="icon" aria-label="Layar penuh"><svg><use href="#expand"/></svg></button></div>
-<div class="manual"><b>Arah</b><span>Gunakan tombol kiri dan kanan atau A dan D.</span>
+<div class="manual"><b>Arah</b><span>Tahan tombol kiri/kanan di layar HP, atau tahan A/D di keyboard.</span>
 <b>Lempar</b><span>Tahan tombol kuning atau Spasi, lalu lepas saat tenaga pas.</span>
 <b>Sentak</b><span>Tunggu tanda seru. Tekan sekali, lalu lepas.</span>
 <b>Gulung</b><span>Tahan saat aman. Lepas saat tegang. Arahkan joran melawan arah ikan.</span></div>

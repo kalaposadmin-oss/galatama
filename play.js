@@ -24,9 +24,14 @@ function button(label,svg,style=''){
  act.title=label+' (Spasi)'
 }
 function axis(){return Number(keys.has('ArrowRight')||keys.has('KeyD')||[...pointers.values()].includes(1))-Number(keys.has('ArrowLeft')||keys.has('KeyA')||[...pointers.values()].includes(-1))}
+function syncDirections(){
+ const l=[...pointers.values()].includes(-1),r=[...pointers.values()].includes(1);
+ left.classList.toggle('pressed',l);right.classList.toggle('pressed',r);
+ left.setAttribute('aria-pressed',String(l));right.setAttribute('aria-pressed',String(r))
+}
 function releaseAll(){
  inputKey=null;keys.clear();pointers.clear();st.axis=0;st.reeling=false;
- for(const b of [left,right,act])b.classList.remove('pressed')
+ for(const b of [left,right,act])b.classList.remove('pressed');syncDirections()
 }
 function setMode(mode){
  st.mode=mode;st.age=0;
@@ -35,7 +40,7 @@ function setMode(mode){
  $('coach').classList.toggle('solo',!train||mode==='bite');
  meter.hidden=mode!=='power'&&mode!=='fight';meter.classList.toggle('fight',mode==='fight');
  if(mode==='ready'){
-  button('LEMPAR','hook');say(train?'Pak Darto':'Bidik lingkaran',train?'Tahan Lempar, lalu lepas saat tenaga pas.':'Atur arah, tahan Lempar, lalu lepas.')
+  button('LEMPAR','hook');say(train?'Pak Darto':'Bidik lingkaran',train?'Tahan kiri/kanan untuk membidik. Tahan Lempar, lalu lepas saat tenaga pas.':'Tahan panah kiri/kanan untuk bidik, lalu tahan Lempar dan lepaskan.')
  }
  if(mode==='power'){
   button('LEPAS','hook');say(train?'Pak Darto':'Atur tenaga','Lepas saat penunjuk masuk zona kuning.');
@@ -183,12 +188,17 @@ $('fullscreen').onclick=async()=>{
 for(const [b,sign] of [[left,-1],[right,1],[act,0]]){
  b.addEventListener('pointerdown',e=>{
   if(busy||pause||e.button!==0)return;e.preventDefault();audio.init();b.setPointerCapture(e.pointerId);
-  if(!sign)press(e.pointerId);else{pointers.set(e.pointerId,sign);b.classList.add('pressed')}
+  if(!sign)press(e.pointerId);else{pointers.set(e.pointerId,sign);syncDirections()}
  });
  b.addEventListener('pointerup',e=>{
-  if(!sign)release(e.pointerId);else{pointers.delete(e.pointerId);b.classList.remove('pressed')}
+  if(!sign)release(e.pointerId);else{pointers.delete(e.pointerId);syncDirections()}
  });
- b.addEventListener('pointercancel',()=>setPause(true));b.oncontextmenu=e=>e.preventDefault()
+ b.addEventListener('pointercancel',e=>{
+  if(sign){pointers.delete(e.pointerId);syncDirections()}
+  else if(inputKey===e.pointerId&&st.mode==='power'){
+   inputKey=null;act.classList.remove('pressed');setMode('ready')
+  }else release(e.pointerId)
+ });b.oncontextmenu=e=>e.preventDefault()
 }
 document.addEventListener('keydown',e=>{
  if(e.code==='Escape'&&!e.repeat){setPause(!pause);return}

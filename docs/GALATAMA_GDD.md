@@ -8,7 +8,7 @@ Game memancing 3D mandiri untuk HP dan laptop. Dokumen kerja untuk pemilik produ
 
 > Pemain baru bisa melempar kail dalam 30 detik. Setelah satu pertandingan, ia tahu apa yang ingin dicoba pada lemparan berikutnya.
 
-**Status sekarang.** Ada pembahasan desain, dua gambar konsep, GDD ini dan rencana uji. Belum ada versi GALATAMA yang bisa dinyatakan siap dimainkan, hasil uji lapangan, akun daring, atau kerja sama kolam. GALATAMA berdiri sendiri, terpisah dari Desa Emmaus.
+**Status sekarang.** Demo browser v0.0.1 tersedia di [live preview](https://kalaposadmin-oss.github.io/galatama/) dan source-nya ada di repo publik `kalaposadmin-oss/galatama`. Cakupan aktualnya satu lapak, satu nila, latihan dan putaran memancing yang dapat diulang. Uji pemain terstruktur, akun daring, ekonomi lengkap, dan kerja sama kolam belum tersedia. GALATAMA berdiri sendiri, terpisah dari Desa Emmaus.
 
 ### Cara membaca keputusan
 
@@ -348,9 +348,16 @@ Tingkat 2 ke atas menunggu pengembangan. Usulan syarat Tingkat 2 adalah menamatk
 
 ### Identitas visual
 
-Game 3D semi-realistis dengan kamera di belakang bahu pemancing. Pemain berada di kiri, ujung joran dan titik masuk senar berada di tengah hingga kanan. Pertahankan riak dan senar tetap terlihat di HP kecil. Prioritaskan lapak beratap, nomor kuning, ember, serok, pemancing lain dan bayangan pepohonan pada air.
+Game 3D semi-realistis dengan kamera orang pertama dari posisi mata pemancing. Pemain melihat joran, tangan, senar dan permukaan kolam dari lapaknya sendiri; tubuh pemancing tidak menjadi objek yang dilihat dari belakang. Titik jatuh umpan harus mudah dibaca saat diarahkan. Pertahankan riak dan senar tetap terlihat di layar HP. Prioritaskan lapak beratap, nomor kuning, ember, serok, pemancing lain dan bayangan pepohonan pada air.
 
-Warna utama hijau tua (#073C38), gelap (#102626), kuning (#FFD03B) dan putih hangat (#F6F5EC). Simpan kuning terang untuk aksi dan tanda penting. Tombol utama berdiameter minimal 72 piksel CSS di HP, arah minimal 48 piksel. Uji posisi kedua ibu jari dan area aman tepi layar. Prioritas orientasi mendatar. Saat tegak, pertahankan menu berfungsi dan tawarkan putar layar sebelum masuk lapak.
+Warna utama hijau tua (#073C38), gelap (#102626), kuning (#FFD03B) dan putih hangat (#F6F5EC). Simpan kuning terang untuk aksi dan tanda penting. Tombol utama berdiameter minimal 72 piksel CSS di HP; tombol arah minimal 68 piksel pada layar tegak dan 60 piksel pada layar mendatar. Letakkan arah kiri/kanan di bawah kiri dan aksi utama di bawah kanan agar bisa dijangkau dua ibu jari. Prioritas orientasi mendatar. Saat tegak, pertahankan menu berfungsi dan tawarkan putar layar sebelum masuk lapak.
+
+### Kontrol arah layar sentuh
+
+- Tahan tombol kiri atau kanan untuk menggeser bidikan dan titik sasaran di air. Lepaskan untuk menghentikan gerak bidik.
+- Tombol arah dan tombol aksi mendukung sentuhan simultan. Pembatalan sentuhan pada arah menghentikan bidikan tanpa menjeda permainan.
+- Laptop tetap mendukung A/D atau panah kiri/kanan. Tombol aksi tetap menggunakan tahan-lepas dan ketuk sesuai fase.
+- Petunjuk awal menyebut tindakan secara eksplisit: “Tahan kiri/kanan untuk membidik.” Uji jangkauan dua ibu jari pada HP nyata sebelum menyebut tata letak ini final.
 
 ### Umpan balik
 
