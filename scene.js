@@ -176,7 +176,7 @@ export async function makeScene(){
   }
   if(start&&(mode==='power'||Math.abs(aim)>.012)){
    const p=st.previewPoint,px=camX(p.x)*w,py=camY(p.y)*h;
-   c.setLineDash([3*s,11*s]);c.lineCap='round';c.strokeStyle='#fffcdace';c.lineWidth=3.3*s;c.beginPath();c.moveTo(Math.max(.42*w,tip.x),Math.max(tip.y,.22*h));c.quadraticCurveTo(px-s*38,.19*h,px,py);c.stroke();c.setLineDash([]);
+   c.setLineDash([3*s,11*s]);c.lineCap='round';c.strokeStyle='#fffcdace';c.lineWidth=3.3*s;c.beginPath();c.moveTo(tip.x,tip.y);c.quadraticCurveTo(px-s*38,.19*h,px,py);c.stroke();c.setLineDash([]);
    ellipse(px,py,23*s,6.8*s,3.3*s,'#fff');ellipse(px,py,7*s,1.5*s,5*s,'#ffe123')
   }
   if(biting)for(let j=0;j<2;j++)ellipse(x,y+3*s,74*s,54*s,5*s,'#ffdc19',j?5.23:3.6,j?5.87:4.18);

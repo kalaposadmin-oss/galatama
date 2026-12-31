@@ -13,7 +13,7 @@ let title=act.querySelector('strong'),icon=act.querySelector('use'),inputKey=nul
 const keys=new Set(),pointers=new Map();
 const st={clock:0,age:0,mode:'ready',training:!get('taught'),aim:0,axis:0,power:0,tension:0,progress:0,grams:0,
  direction:0,preview:0,surge:0,reeling:false,spot:{x:.692,y:.567},goal:{x:.692,y:.567},previewPoint:{x:.692,y:.567}};
-const castAt=(a,p)=>({x:.685+.152*a+.031*(p-.6),y:.728-.251*p});
+const castAt=(a,p)=>({x:.52+.152*a+.031*(p-.6),y:.728-.251*p});
 function say(cue,tip){
  if($('cue').textContent!==cue)$('cue').textContent=cue;
  if($('tip').textContent!==tip)$('tip').textContent=tip
