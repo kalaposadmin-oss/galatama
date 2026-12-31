@@ -1,4 +1,4 @@
-import {makeScene} from './scene.js';
+import {makeScene} from './scene.js?v=aim-02';
 import {sounds} from './sound.js';
 const $=id=>document.getElementById(id);
 const rnd=(a,b)=>a+Math.random()*(b-a);
