@@ -1,0 +1,63 @@
+<!doctype html><html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#052d2c"><title>GALATAMA • Tirta Desa</title>
+<meta name="description" content="Belajar memancing nila bersama Pak Darto di lapak 07 Tirta Desa. Pecahkan rekor pribadimu!">
+<link rel="stylesheet" href="game.css"></head><body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="hook" viewBox="0 0 64 64"><path d="M43 12v29c0 20-32 20-32-1V29" stroke="currentColor" stroke-width="7" stroke-linecap="round" fill="none"/><path fill="currentColor" d="m7.5 38 1-18 14 16-9-3z"/><circle cx="43" cy="9" r="6" stroke="currentColor" stroke-width="5.8" fill="none"/></symbol>
+<symbol id="cup" viewBox="0 0 32 32"><path fill-rule="evenodd" d="M7 2h18v3h6c0 7-2 11-9 12-1 2-3 4-5 4v5h5l2 3H8l2-3h5v-5c-2 0-4-2-5-4C3 16 1 12 1 5h6zm0 5H4q.3 5 5 7zM25 7l-2 7q4-2 5-7z"/></symbol>
+<symbol id="volume" viewBox="0 0 32 32"><path d="M2 11h6l9-7v24l-9-7H2z"/><path stroke="currentColor" stroke-width="2.7" fill="none" stroke-linecap="round" d="M21 10q6 6 0 12m4-16q10 10 0 20"/></symbol>
+<symbol id="silent" viewBox="0 0 32 32"><path d="M2 11h6l9-7v24l-9-7H2z"/><path stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" d="m22 12 8 8m-8 0 8-8"/></symbol>
+<symbol id="hold" viewBox="0 0 32 32"><rect x="6" y="3" width="7" height="26" rx="2"/><rect x="19" y="3" width="7" height="26" rx="2"/></symbol>
+<symbol id="dir" viewBox="0 0 32 32"><path d="M6 14 23 3q3-2 3 2v22q0 4-3 2L6 18q-3-2 0-4"/></symbol>
+<symbol id="wheel" viewBox="0 0 64 64"><g stroke="currentColor" fill="none" stroke-width="5"><circle cx="32" cy="32" r="25"/><circle cx="32" cy="32" r="15"/><path d="M32 32 15 14"/></g><circle cx="16" cy="15" r="8"/></symbol>
+<symbol id="time" viewBox="0 0 64 64"><g stroke="currentColor" fill="none" stroke-width="6" stroke-linecap="round"><circle cx="32" cy="32" r="25"/><path d="M32 17v16l10 7"/></g></symbol>
+<symbol id="expand" viewBox="0 0 32 32"><path d="M5 12V5h7m8 0h7v7m0 8v7h-7m-8 0H5v-7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="again" viewBox="0 0 32 32"><path d="M5 14a11 11 0 1 1 2 9M4 6v9h9" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/></symbol>
+</defs></svg>
+<main id="game">
+<div id="lake"></div><canvas id="world" aria-label="Kolam Tirta Desa dilihat dari belakang pemancing"></canvas><canvas id="fx" aria-hidden="true"></canvas><div id="shade"></div>
+<header><div class="brand glass"><svg><use href="#hook"/></svg><div><b>GALATAMA</b><div class="where">Tirta Desa <i></i> Lapak 07</div></div></div>
+<div class="tools"><div class="record glass"><svg><use href="#cup"/></svg><div>Rekor pribadi<b id="record">0,00 kg</b></div></div>
+<button class="icon glass" id="sound" aria-label="Matikan suara" title="Suara"><svg><use href="#volume"/></svg></button>
+<button class="icon glass" id="pause" aria-label="Jeda dan panduan" title="Jeda (Esc)"><svg><use href="#hold"/></svg></button></div></header>
+<div id="zone"><span><svg><use href="#hook"/></svg></span><i></i></div>
+<div id="strike" hidden>!</div>
+<div id="meter" class="glass" hidden><div class="labels"><strong id="metertitle"></strong><span id="meternote"></span></div>
+<div id="channel"><div id="fill"></div><div id="needle"></div></div><div id="progressline"><span></span></div></div>
+<div id="actions">
+<div class="directions"><button id="left" class="turn glass" aria-label="Arahkan ke kiri" title="Kiri (A)"><svg><use href="#dir"/></svg></button>
+<button id="right" class="turn glass" aria-label="Arahkan ke kanan" title="Kanan (D)"><svg><use href="#dir"/></svg></button></div>
+<div id="coach" class="glass" aria-live="polite">
+<svg class="mentor" viewBox="0 0 104 104" aria-hidden="true">
+<defs><clipPath id="portrait"><circle cx="52" cy="52" r="49"/></clipPath><linearGradient id="sun" x2="0.4" y2="1"><stop stop-color="#ffdf6b"/><stop offset="1" stop-color="#e98718"/></linearGradient></defs>
+<circle cx="52" cy="52" r="50" fill="url(#sun)" stroke="#ffe47d" stroke-width="3"/>
+<g clip-path="url(#portrait)">
+<path d="M5 106q6-27 32-30h31q28 7 31 30" fill="#16574f" stroke="#162e2d" stroke-width="3"/>
+<path d="M39 69h26v15L52 97 39 84" fill="#b85f33" stroke="#452718" stroke-width="2"/>
+<path d="m38 76-11 5 8 18 8-6 9 10zm28 0 11 6-8 17-8-6-9 10z" fill="#008270" stroke="#143b33" stroke-width="2"/>
+<path d="M26 42C7 39 21 70 31 64M78 42C97 39 83 70 73 64" fill="#ee9955" stroke="#482720" stroke-width="3"/>
+<path d="M26 41Q24 19 52 21Q80 19 78 41L75 63Q71 82 52 83Q30 82 28 63Z" fill="#f6ab62" stroke="#532f1d" stroke-width="2.5"/>
+<path d="M29 44q-2 28 23 33 17-1 23-15-7 26-28 20-23-8-18-38" fill="#cb7043"/>
+<path d="M24 41q7 32 10 5l39-1q0 22 7-2z" fill="#49322a"/>
+<path d="M18 32q2-3 7-4l10-15q18-8 34 0l11 15q10 4 11 12-2 8-20 4-20-4-38 0-20 3-20-4z" fill="#ede2a8" stroke="#473422" stroke-width="3"/>
+<path d="M30 22q17-8 44 0l4 7q-23-6-52 0" fill="#27524a"/>
+<path d="M17 38q33-18 70 0-34-7-70 0" fill="#a47c3e"/>
+<path d="M36 50q4-4 10-1m12 0q6-3 10 1M36 56q4-6 9-1m14 0q5-5 9 1" stroke="#352520" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M44 68q8 17 17 0" fill="white" stroke="#6a2a18" stroke-width="2"/>
+<path d="M52 62q-12-6-18 7 8 5 18-1 10 6 18-1-10-11-18-5" fill="#49332c"/>
+<path d="M48 57q-6 8 5 7 8 0 3-7" fill="#f0a05b" stroke="#b15838" stroke-width="2"/></g></svg>
+<div><strong id="cue">Pak Darto</strong><span id="tip">Tahan Lempar, lalu lepas saat tenaga pas.</span></div></div>
+<div class="actionwrap"><button id="main" title="Spasi"><svg><use href="#hook"/></svg><strong>LEMPAR</strong></button></div></div>
+<section id="outcome" class="dialog" role="dialog" aria-labelledby="outtitle" hidden><div id="tagline"></div><h1 id="outtitle"></h1><div id="weight"></div><p id="explain"></p>
+<button id="replay" class="cta"><svg><use href="#again"/></svg><span>Lempar lagi</span></button><button id="help" class="textbtn" hidden>Latihan bersama Pak Darto</button></section>
+<section id="menu" role="dialog" aria-modal="true" aria-labelledby="menutitle" hidden><div class="dialog">
+<div class="labels"><h1 id="menutitle">Jeda</h1><button id="fullscreen" class="icon" aria-label="Layar penuh"><svg><use href="#expand"/></svg></button></div>
+<div class="manual"><b>Arah</b><span>Gunakan tombol kiri dan kanan atau A dan D.</span>
+<b>Lempar</b><span>Tahan tombol kuning atau Spasi, lalu lepas saat tenaga pas.</span>
+<b>Sentak</b><span>Tunggu tanda seru. Tekan sekali, lalu lepas.</span>
+<b>Gulung</b><span>Tahan saat aman. Lepas saat tegang. Arahkan joran melawan arah ikan.</span></div>
+<button class="cta" id="resume">Lanjut mancing</button><button id="reset" class="textbtn">Ulangi latihan</button><small>GALATAMA &nbsp; • &nbsp; Demo v0.0.1</small>
+</div></section>
+<div id="boot"><strong>GALATAMA</strong><span>Menyiapkan lapak…</span></div>
+</main><script type="module" src="play.js"></script></body></html>
